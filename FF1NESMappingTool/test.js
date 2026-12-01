@@ -3447,6 +3447,20 @@ Game.refreshPathList = function()
 	document.getElementById('pathContainer').innerHTML = output.join('');
 };
 
+Game.getAllItems = function()
+{
+	for(let i = 0; i < this.player.keyItems.length; i++)
+		this.player.keyItems[i] = true;
+	this.canal.active = false;
+	this.bridge.active = true;
+	this.ship.active = true;
+	this.airship.active = true;
+	this.airship.gridX = 153;
+	this.airship.gridY = 165;
+	this._drawSprites(this.currentMap);
+};
+
+/*
 Game.toggleBridge = function(checkboxElement) {
 	this.bridge.active = checkboxElement.checked;
 	this.player.eventsTriggered[EventTrigger.BRIDGE] = checkboxElement.checked;
@@ -3468,6 +3482,7 @@ Game.toggleAirship = function(checkboxElement) {
 	this.player.eventsTriggered[EventTrigger.AIRSHIP] = checkboxElement.checked;
 	this._drawSprites(this.currentMap);
 };
+*/
 
 Game.handleMovementSpeedChange = function(sliderElement)
 {
@@ -3944,18 +3959,6 @@ Game.processEventTrigger = function (eventNumber, success)
 		this.messageLog = '<br/>Missing Requirement: ' + EventStrings[eventNumber] + this.messageLog;
 	}
 	this.updateMessageLog = true;
-};
-
-Game.getAllItems = function()
-{
-	for(let i = 0; i < this.player.keyItems.length; i++)
-		this.player.keyItems[i] = true;
-	this.canal.active = false;
-	this.bridge.active = true;
-	this.ship.active = true;
-	this.airship.active = true;
-	this.airship.gridX = 153;
-	this.airship.gridY = 165;
 };
 
 Game.handleActionButton = function(incompleteMovement, activeMovement)
