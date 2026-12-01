@@ -1299,7 +1299,7 @@ new dungeonMapTile(),
 new dungeonMapTile(),
 new dungeonMapTile(),
 new dungeonMapTile(),
-new dungeonMapTile(),
+new dungeonMapTile(false, null, KeyItem.ADAMANT),
 // Row 7
 new dungeonMapTile(),
 new dungeonMapTile(),
@@ -1699,7 +1699,7 @@ const encounters = {
 	0x90: new EncounterInfo(Formation.small, true, 4, new EncounterSlot(enemies.Gargoyle, 3, 8)),
 	0x11: new EncounterInfo(Formation.small, true, 33, new EncounterSlot(enemies.WrWolf, 3, 6)),
 	0x91: new EncounterInfo(Formation.small, true, 33, new EncounterSlot(enemies.WrWolf, 2, 5), new EncounterSlot(enemies.GrWolf, 0, 5)),
-	0x12: new EncounterInfo(Formation.small, true, 55, new EncounterSlot(enemies.Arachnid, 1, 4)),
+	0x12: new EncounterInfo(Formation.small, true, 55, new EncounterSlot(enemies.Ooze, 0, 0), new EncounterSlot(enemies.Arachnid, 1, 4)),
 	0x92: new EncounterInfo(Formation.small, true, 55, new EncounterSlot(enemies.Ooze, 2, 5), new EncounterSlot(enemies.Arachnid, 0, 5)),
 	0x13: new EncounterInfo(Formation.large, true, 4, new EncounterSlot(enemies.GrOgre, 1, 1), new EncounterSlot(enemies.Ogre, 1, 2)),
 	0x93: new EncounterInfo(Formation.large, true, 4, new EncounterSlot(enemies.GrOgre, 1, 4), new EncounterSlot(enemies.Ogre, 0, 2)),
@@ -1735,8 +1735,8 @@ const encounters = {
 	0xA2: new EncounterInfo(Formation.large, false, 55, new EncounterSlot(enemies.Cerebus, 1, 3), new EncounterSlot(enemies.WzOgre, 0, 2)),
 	0x23: new EncounterInfo(Formation.small, true, 4, new EncounterSlot(enemies.Perilisk, 2, 5)),
 	0xA3: new EncounterInfo(Formation.small, true, 4, new EncounterSlot(enemies.Perilisk, 4, 8)),
-	0x24: new EncounterInfo(Formation.large, true, 4, new EncounterSlot(enemies['R.Hyrda'], 1, 1)),
-	0xA4: new EncounterInfo(Formation.large, true, 4, new EncounterSlot(enemies['R.Hyrda'], 4, 4)),
+	0x24: new EncounterInfo(Formation.large, true, 4, new EncounterSlot(enemies['R.Hydra'], 1, 1)),
+	0xA4: new EncounterInfo(Formation.large, true, 4, new EncounterSlot(enemies['R.Hydra'], 4, 4)),
 	0x25: new EncounterInfo(Formation.mix, true, 33, new EncounterSlot(enemies.Ocho, 1, 3)),
 	0xA5: new EncounterInfo(Formation.mix, true, 33, new EncounterSlot(enemies.Ocho, 1, 1), new EncounterSlot(enemies.Caribe, 0, 2)),
 	0x26: new EncounterInfo(Formation.large, true, 4, new EncounterSlot(enemies['R.Giant'], 1, 2)),
@@ -1827,8 +1827,8 @@ const encounters = {
 	0xD0: new EncounterInfo(Formation.small, true, 4, new EncounterSlot(enemies.Slime, 4, 8)),
 	0x51: new EncounterInfo(Formation.small, true, 4, new EncounterSlot(enemies.Air, 2, 4)),
 	0xD1: new EncounterInfo(Formation.small, true, 4, new EncounterSlot(enemies.Air, 3, 6)),
-	0x52: new EncounterInfo(Formation.mix, true, 4, new EncounterSlot(enemies.GrNaga, 1, 1)),
-	0xD2: new EncounterInfo(Formation.mix, true, 4, new EncounterSlot(enemies.Air, 1, 3)),
+	0x52: new EncounterInfo(Formation.mix, true, 4, new EncounterSlot(enemies.GrNaga, 1, 1), new EncounterSlot(enemies.Air, 0, 1)),
+	0xD2: new EncounterInfo(Formation.mix, true, 4, new EncounterSlot(enemies.GrNaga, 0, 1), new EncounterSlot(enemies.Air, 1, 3)),
 	0x53: new EncounterInfo(Formation.mix, true, 4, new EncounterSlot(enemies.WzVamp, 1, 3)),
 	0xD3: new EncounterInfo(Formation.mix, true, 4, new EncounterSlot(enemies.WzVamp, 1, 3), new EncounterSlot(enemies.ZombieD, 1, 2)),
 	0x54: new EncounterInfo(Formation.mix, true, 4, new EncounterSlot(enemies.EvilMan, 1, 1), new EncounterSlot(enemies.Nitemare, 1, 2)),
@@ -1901,7 +1901,7 @@ const encounters = {
 	0x78: new EncounterInfo(Formation.fiend, false, 4, new EncounterSlot(enemies.Kraken, 1, 1)),
 	0x79: new EncounterInfo(Formation.fiend, false, 4, new EncounterSlot(enemies.Kary, 1, 1)),
 	0x7A: new EncounterInfo(Formation.fiend, false, 4, new EncounterSlot(enemies.Lich, 1, 1)),
-	0x7B: new EncounterInfo(Formation.chaos, false, 4, new EncounterSlot(enemies.Chaos, 1, 1)),
+	0x7B: new EncounterInfo(Formation.chaos, false, 4, new EncounterSlot(enemies.CHAOS, 1, 1)),
 	0x7C: new EncounterInfo(Formation.mix, false, 4, new EncounterSlot(enemies.Vampire, 1, 1)),
 	0x7D: new EncounterInfo(Formation.mix, false, 4, new EncounterSlot(enemies.Astos, 1, 1)),
 	0x7E: new EncounterInfo(Formation.small, false, 4, new EncounterSlot(enemies.Pirate, 9, 9)),
@@ -2830,6 +2830,7 @@ Ship.prototype.unboard = function(player, river)
     this.gridX = player.gridX;
     this.gridY = player.gridY;
 	this.unboardThisFrame = true;
+																				 
 };
 
 Ship.prototype.getAnimationFrame = function (frames) {
@@ -3243,6 +3244,10 @@ PlayerSaveData = function(active, gridX, gridY, moveMethod, keyItems, eventsTrig
 	this.gridY = gridY;
 	this.moveMethod = moveMethod;
 	this.keyItems = keyItems.slice();
+						   
+										 
+								 
+												
 	this.eventsTriggered = eventsTriggered.slice();
 }
 
