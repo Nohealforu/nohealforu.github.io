@@ -2864,6 +2864,7 @@ function Airship(image, image2, spriteWalkFrames)
 	this.shadowImage = image2;
 	this.landing = false;
 	this.takeoff = false;
+	this.failedLanding = false;
 	this.offsetX = 0;
 	this.offsetY = 0;
 	this.mapName = 'WorldMap';
@@ -2915,7 +2916,10 @@ Airship.prototype.updateElevation = function(player, delta)
 		this.elevation = Math.max(this.elevation - delta * 32, 0);
 		let tileData = Game.currentMap.getTileData(this.gridX, this.gridY);
 		if((tileData == null || tileData.landAirship == false) && this.elevation < 8)
+		{
+			this.failedLanding = true;
 			this.board(player);
+		}
 		else if(this.elevation == 0)
 		{
 			player.allowMovement = true;
@@ -2934,7 +2938,9 @@ Airship.prototype.updateElevation = function(player, delta)
 			player.allowMovement = true;
 			player.moveMethod = MoveMethod.Airship;
 			this.takeoff = false;
-			Game.handleNewPath(player.gridX, player.gridY, 'WorldMap', NewPathType.AirshipStart);
+			if(!this.failedLanding)
+				Game.handleNewPath(player.gridX, player.gridY, 'WorldMap', NewPathType.AirshipStart);
+			this.failedLanding = false;
 		}
 	}
 };
