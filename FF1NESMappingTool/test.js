@@ -2916,7 +2916,7 @@ Airship.prototype.updateElevation = function(player, delta)
 		let tileData = Game.currentMap.getTileData(this.gridX, this.gridY);
 		if((tileData == null || tileData.landAirship == false) && this.elevation < 8)
 			this.board(player);
-		if(this.elevation == 0)
+		else if(this.elevation == 0)
 		{
 			player.allowMovement = true;
 			player.moveMethod = MoveMethod.Walk;
