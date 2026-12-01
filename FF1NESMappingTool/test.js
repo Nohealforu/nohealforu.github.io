@@ -3946,6 +3946,18 @@ Game.processEventTrigger = function (eventNumber, success)
 	this.updateMessageLog = true;
 };
 
+Game.getAllItems = function()
+{
+	for(let i = 0; i < this.player.keyItems.length; i++)
+		this.player.keyItems[i] = true;
+	this.canal.active = false;
+	this.bridge.active = true;
+	this.ship.active = true;
+	this.airship.active = true;
+	this.airship.gridX = 153;
+	this.airship.gridY = 165;
+};
+
 Game.handleActionButton = function(incompleteMovement, activeMovement)
 {
 	let targetX = this.player.gridX;
