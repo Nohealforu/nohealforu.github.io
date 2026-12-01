@@ -2890,7 +2890,6 @@ Airship.prototype.board = function(player)
 	player.offsetX = 0;
 	player.offsetY = 0;
 	player.queueAirshipBoard = false;
-	Game.handleNewPath(player.gridX, player.gridY, 'WorldMap', NewPathType.AirshipStart);
 };
 
 Airship.prototype.unboard = function(player)
@@ -2907,7 +2906,6 @@ Airship.prototype.unboard = function(player)
 	player.offsetX = 0;
 	player.offsetY = 0;
 	player.queueAirshipUnboard = false;
-	Game.handleNewPath(player.gridX, player.gridY, 'WorldMap', NewPathType.AirshipEnd);
 };
 
 Airship.prototype.updateElevation = function(player, delta)
@@ -2925,6 +2923,7 @@ Airship.prototype.updateElevation = function(player, delta)
 			player.active = true;
 			this.followPlayer = false;
 			this.landing = false;
+			Game.handleNewPath(player.gridX, player.gridY, 'WorldMap', NewPathType.AirshipStart);
 		}
 	}
 	else if(this.takeoff)
@@ -2935,6 +2934,7 @@ Airship.prototype.updateElevation = function(player, delta)
 			player.allowMovement = true;
 			player.moveMethod = MoveMethod.Airship;
 			this.takeoff = false;
+			Game.handleNewPath(player.gridX, player.gridY, 'WorldMap', NewPathType.AirshipEnd);
 		}
 	}
 };
