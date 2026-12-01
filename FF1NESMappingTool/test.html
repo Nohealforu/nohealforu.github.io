@@ -1,7 +1,7 @@
 <!doctype html>
 <html>
 <head>
-    <title>FF1 NES Mapping Tool 0.2.0</title>
+    <title>FF1 NES Mapping Tool 0.2.1</title>
     <meta charset="utf-8">
     <!--link rel="stylesheet" href="styles.css" type="text/css"-->
 
@@ -59,6 +59,7 @@
 				<div><button id="warpButton" onclick="Game.handleWarp();" type="button">Warp</button></div>
 				<div><button id="exitButton" onclick="Game.handleExit();" type="button">Exit</button></div>
 				<div><button id="pathDeleteButton" onclick="if(confirm('This will return you to start of previous path.') == true ) Game.returnToPreviousPath();" type="button">Delete Path</button></div>
+				<div><button id="allItemsButton" onclick="if(confirm('This will give all progression items and spawn airship/boat.') == true ) Game.getAllItems();" type="button">Get All Items</button></div>
 				<div id="touchTest"><br/></div>
 			</div>
 			<div id="encounterInformation" class="sideElement" style="border:1px solid #ccc; vertical-align: top;"></div>
