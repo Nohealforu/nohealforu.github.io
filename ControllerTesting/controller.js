@@ -1,9 +1,3 @@
-Game.toggleShip = function(checkboxElement) {
-	this.ship.active = checkboxElement.checked;
-	this.player.eventsTriggered[EventTrigger.PIRATES] = checkboxElement.checked;
-	this._drawSprites(this.currentMap);
-};
-
 init = function () {
   var configurationData = {
     gamepad: null,
@@ -20,6 +14,7 @@ init = function () {
       console.log(gamepad);
       if(gamepad) {
         configurationData.gamepad = gamepad;
+		document.getElementById('controllerStatus').innerHTML = 'Connected';
         clearInterval(pollGamepads);
       }
     }, 400);
@@ -33,6 +28,20 @@ window.onload = function () {
   init();
 };
 
+function vibrate()
+{
+	configurationData.timeStamp += 1; 
+	configurationData.gamepad.vibrationActuator.playEffect('dual-rumble', {
+		duration: configurationData.interval,
+		strongMagnitude: configurationData.timeStamp % 20 >= configurationData.strongFrequency ? configurationData.strongMagnitude / 100 : 0,
+		weakMagnitude: configurationData.timeStamp % 20 >= configurationData.weakFrequency ? configurationData.weakMagnitude / 200 : 0
+	})
+	.then(() => {
+	  if(configurationData.running) vibrate();
+	})
+	.catch(err => console.log(err));
+}
+
 function handleInput(inputElement, inputName)
 {
   configurationData[inputName] = inputElement.value;
@@ -42,7 +51,10 @@ function toggleStartStop(buttonElement)
 {
   configurationData.running = !configurationData.running;
   if(configurationData.running)
+  {
+	vibrate();
     buttonElement.innerHTML = 'Stop';
+  }
   else
     buttonElement.innerHTML = 'Start';
 }
