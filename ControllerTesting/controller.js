@@ -1,5 +1,7 @@
+var configurationData;
+
 init = function () {
-  var configurationData = {
+  configurationData = {
     gamepad: null,
     interval: 100,
     strongMagnitude: 0,
