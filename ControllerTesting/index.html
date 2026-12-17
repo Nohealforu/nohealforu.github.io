@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+<head>
+    <title>Controller Testing</title>
+    <meta charset="utf-8">
+    <!--link rel="stylesheet" href="styles.css" type="text/css"-->
+
+    <script src="controller.js"></script>
+</head>
+<body>
+
+<header class="main-header">
+    <h1><a href="../index.html">Home</a></h1>
+    <p>Controller Testing</p>
+</header>
+
+<div id="app" class="column">
+
+    <h4 class="title">
+      Controller Testing
+    </h4>
+  <div id="controllerStatus">Push any input on controller to connect.</div>
+<div class="field">
+      <label class="label">Interval</label>
+      <div class="control">
+        <input
+          class="slider"
+          type="range"
+          min=5
+          max=250
+          step=5
+          value=100
+          onchange="handleInput(this, 'interval');">
+      </div>
+</div>
+    <div class="field">
+      <label class="label">Strong Magnitude</label>
+      <div class="control">
+        <input
+          class="slider"
+          type="range"
+          min=0
+          max=100
+          onchange="handleInput(this, 'strongMagnitude');">
+      </div>
+</div>
+<div class="field">
+<label class="label">Strong Frequency</label>
+      <div class="control">
+        <input
+          class="slider"
+          type="range"
+          min=0
+          max=19
+          onchange="handleInput(this, 'strongFrequency');">
+      </div>
+</div>
+<div class="field">
+<label class="label">Weak Magnitude</label>
+      <div class="control">
+        <input
+          class="slider"
+          type="range"
+          min=0
+          max=100
+          onchange="handleInput(this, 'weakMagnitude');">
+      </div>
+</div>
+<div class="field">
+<label class="label">Weak Frequency</label>
+      <div class="control">
+        <input
+          class="slider"
+          type="range"
+          min=0
+          max=19
+          onchange="handleInput(this, 'weakFrequency');">
+      </div>
+</div>
+
+     <div class="field">
+      <label class="label">Control</label>
+      <div class="control">
+        <button
+          class="button is-primary"
+          type="button"
+          onclick="toggleStartStop();">
+          Start
+        </button>
+      </div>
+    </div>
+  </template>
+</div>
+
+</body>
+</html>
